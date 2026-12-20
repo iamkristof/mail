@@ -354,8 +354,16 @@ test("Mail in Chromium with a synthetic, isolated upstream", async (t) => {
       await context.setOffline(true);
       await button("Refresh").click();
       await text("offline").waitFor();
+      assert.equal(await page.getByRole("alert").count(), 1);
+      const refreshed = page.waitForResponse(
+        (response) =>
+          response.url().startsWith(root + "/api/host/inbox?") && response.ok(),
+      );
       await context.setOffline(false);
-      await page.locator(".alert").waitFor({ state: "hidden" });
+      await refreshed;
+      await page.waitForFunction(
+        () => !document.querySelector('[role="alert"]'),
+      );
       const other = await context.newPage();
       await other.goto(root + "/?workspace=nights");
       await other.locator(".row").first().waitFor();
