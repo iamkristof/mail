@@ -44,6 +44,9 @@
   top: 55px;
   display: grid;
   width: 264px;
+  max-height: calc(100dvh - 90px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 6px;
   padding: 18px;
   background: #191b1d;

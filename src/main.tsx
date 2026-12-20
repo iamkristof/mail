@@ -93,6 +93,17 @@ export function Top({
             <a href={workspacesURL}>
               Back to Pullup <ArrowUpRight />
             </a>
+            <a
+              href={pullup + "/apps?from=mail"}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                set(false);
+                ref.current?.focus();
+              }}
+            >
+              Pullup apps <ArrowUpRight aria-hidden="true" />
+            </a>
             <a href="/about">About Mail</a>
             <button
               onClick={() => {

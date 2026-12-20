@@ -95,8 +95,20 @@ test("Mail in Chromium with a synthetic, isolated upstream", async (t) => {
         await page.setViewportSize({ width, height: width > 700 ? 960 : 844 });
         await page.goto(root + "/about");
         await page.locator(".demo").waitFor();
+        const apps = page.getByRole("link", {
+          name: "Pullup apps",
+          exact: true,
+        });
+        const directory = "https://app.example.test/apps?from=mail";
+        assert.equal(await apps.getAttribute("href"), directory);
         await snap("About-" + width);
         await go();
+        await button("Account menu").click();
+        assert.equal(await apps.getAttribute("href"), directory);
+        assert.equal(await apps.getAttribute("target"), "_blank");
+        assert.equal(await apps.getAttribute("rel"), "noopener noreferrer");
+        await page.keyboard.press("Escape");
+        await apps.waitFor({ state: "detached" });
         await snap("Inbox-" + width);
         if (width <= 980) {
           await button("Open folders").click();
@@ -342,8 +354,16 @@ test("Mail in Chromium with a synthetic, isolated upstream", async (t) => {
       await context.setOffline(true);
       await button("Refresh").click();
       await text("offline").waitFor();
+      assert.equal(await page.getByRole("alert").count(), 1);
+      const refreshed = page.waitForResponse(
+        (response) =>
+          response.url().startsWith(root + "/api/host/inbox?") && response.ok(),
+      );
       await context.setOffline(false);
-      await page.locator(".alert").waitFor({ state: "hidden" });
+      await refreshed;
+      await page.waitForFunction(
+        () => !document.querySelector('[role="alert"]'),
+      );
       const other = await context.newPage();
       await other.goto(root + "/?workspace=nights");
       await other.locator(".row").first().waitFor();

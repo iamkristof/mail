@@ -43,6 +43,7 @@ import {
   type Message,
   type History,
 } from "./model";
+const offlineNotice = "You’re offline. Reconnect to refresh Mail.";
 const folders = {
   Inbox,
   Unread: Mail,
@@ -495,7 +496,7 @@ export function Mailbox({
   }
   const unread = messages.some((m) => m.direction === "inbound" && !m.is_read);
   useEffect(() => {
-    const offline = () => fail("You’re offline. Reconnect to refresh Mail.");
+    const offline = () => fail(offlineNotice);
     window.addEventListener("offline", offline);
     return () => window.removeEventListener("offline", offline);
   }, []);
@@ -592,7 +593,13 @@ export function Mailbox({
               <Menu />
             </button>
             <h1>{folder}</h1>
-            <button className="icon" aria-label="Refresh" onClick={refresh}>
+            <button
+              className="icon"
+              aria-label="Refresh"
+              onClick={() =>
+                navigator.onLine ? refresh() : fail(offlineNotice)
+              }
+            >
               <RefreshCw className={pending ? "spin" : ""} />
             </button>
           </div>
