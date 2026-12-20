@@ -490,6 +490,7 @@ export function Landing({
         <Brand />
         <nav>
           {[
+            ["Pullup apps", "/apps?from=mail"],
             ["Discover", "/discovery"],
             ["Pricing", "/pricing"],
             ["My tickets", "/my-tickets"],
