@@ -101,6 +101,25 @@ test("Mail in Chromium with a synthetic, isolated upstream", async (t) => {
         });
         const directory = "https://app.example.test/apps?from=mail";
         assert.equal(await apps.getAttribute("href"), directory);
+        const footer = page.getByRole("contentinfo");
+        const company = footer.getByRole("link", {
+          name: "PULLUP TECHNOLOGIES LTD",
+          exact: true,
+        });
+        assert.equal(
+          await company.getAttribute("href"),
+          "https://app.example.test/legal",
+        );
+        const details = (await footer.innerText()).replace(/\s+/g, " ");
+        assert.match(
+          details,
+          /Registered in England and Wales · Company number 17650886/,
+        );
+        assert.ok(
+          details.includes(
+            "275 New North Road, Islington #1128, London, N1 7AA, United Kingdom",
+          ),
+        );
         await snap("About-" + width);
         await go();
         await button("Account menu").click();

@@ -503,6 +503,14 @@ export function Landing({
             </a>
           ))}
         </nav>
+        <div className="mail-operator">
+          <a href={pullup + "/legal"}>PULLUP TECHNOLOGIES LTD</a>
+          <p>Registered in England and Wales · Company number 17650886</p>
+          <p>
+            Registered office · 275 New North Road, Islington #1128, London, N1
+            7AA, United Kingdom
+          </p>
+        </div>
       </footer>
     </div>
   );
